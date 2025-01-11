@@ -1,0 +1,26 @@
+[project]
+name = "logsentinel"
+version = "0.1.0"
+description = "Log analysis and alert triage engine with MITRE ATT&CK mapped detections"
+readme = "README.md"
+authors = [{ name = "Ayushi Vaishnav" }]
+requires-python = ">=3.14"
+dependencies = [
+    "pyyaml>=6.0.4",
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+logsentinel = "logsentinel.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
