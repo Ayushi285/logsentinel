@@ -1,0 +1,170 @@
+# LogSentinel detection rules.
+#
+# type: match      every matching event alerts (repeats within `window` merge into one alert)
+# type: threshold  `count` matching events (or `distinct` values of a field) per `group_by` within `window`
+# type: sequence   `count` events matching `where`, then one event matching `then`, same `group_by`, within `window`
+#
+# where: field equals value (a list means "any of")
+# match: field matches regex (case insensitive)
+# window: seconds
+
+- id: LS-001
+  title: SSH / RDP brute force
+  severity: high
+  attack: {id: T1110.001, name: "Brute Force: Password Guessing", tactic: Credential Access}
+  type: threshold
+  where: {action: [auth_failure, invalid_user]}
+  group_by: src_ip
+  count: 10
+  window: 300
+  response: Block the source IP at the firewall, check whether any login from it succeeded, confirm the targeted account is not compromised.
+
+- id: LS-002
+  title: Password spraying
+  severity: high
+  attack: {id: T1110.003, name: "Brute Force: Password Spraying", tactic: Credential Access}
+  type: threshold
+  where: {action: [auth_failure, invalid_user]}
+  group_by: src_ip
+  distinct: user
+  count: 5
+  window: 900
+  response: Block the source IP, review every targeted account for successful logins, enforce MFA and lockout policy.
+
+- id: LS-003
+  title: Successful login after brute force
+  severity: critical
+  attack: {id: T1078, name: Valid Accounts, tactic: Initial Access}
+  type: sequence
+  where: {action: [auth_failure, invalid_user]}
+  count: 5
+  then: {action: auth_success}
+  group_by: src_ip
+  window: 1800
+  response: Treat the account as compromised. Disable it, kill active sessions, reset credentials, and review everything done after the login. Escalate to L2 immediately.
+
+- id: LS-004
+  title: Sudo access denied
+  severity: medium
+  attack: {id: T1548.003, name: "Abuse Elevation Control Mechanism: Sudo", tactic: Privilege Escalation}
+  type: match
+  where: {action: sudo_denied}
+  group_by: user
+  window: 600
+  response: Confirm with the user whether the attempt was expected; repeated attempts may indicate a compromised account.
+
+- id: LS-005
+  title: Local account created
+  severity: medium
+  attack: {id: T1136.001, name: "Create Account: Local Account", tactic: Persistence}
+  type: match
+  where: {action: user_created}
+  group_by: host
+  window: 600
+  response: Verify the account against a change ticket. Unknown accounts should be disabled and investigated.
+
+- id: LS-006
+  title: Account added to admin group
+  severity: high
+  attack: {id: T1098, name: Account Manipulation, tactic: Persistence}
+  type: match
+  where: {action: group_add_admin}
+  group_by: host
+  window: 600
+  response: Verify the change was approved. Remove unapproved admin membership and review the actor's recent activity.
+
+- id: LS-007
+  title: SQL injection attempt
+  severity: high
+  attack: {id: T1190, name: Exploit Public-Facing Application, tactic: Initial Access}
+  type: match
+  where: {action: http_request}
+  match: {path_decoded: "(union(\\s|/\\*.*\\*/)+select|'\\s*or\\s+'?\\d+'?\\s*=\\s*'?\\d+|\\bor\\s+1\\s*=\\s*1|sleep\\(\\d+\\)|benchmark\\(|information_schema|;\\s*drop\\s+table|'--)"}
+  group_by: src_ip
+  window: 900
+  response: Block the source IP at the WAF, check responses with status 200 and large size for data leakage, review the application for parameterised queries.
+
+- id: LS-008
+  title: Cross-site scripting attempt
+  severity: medium
+  attack: {id: T1190, name: Exploit Public-Facing Application, tactic: Initial Access}
+  type: match
+  where: {action: http_request}
+  match: {path_decoded: "(<script|javascript:|onerror\\s*=|onload\\s*=|<svg[^>]*on\\w+=|alert\\()"}
+  group_by: src_ip
+  window: 900
+  response: Block the source at the WAF and confirm output encoding on the affected page.
+
+- id: LS-009
+  title: Path traversal / sensitive file access
+  severity: high
+  attack: {id: T1190, name: Exploit Public-Facing Application, tactic: Initial Access}
+  type: match
+  where: {action: http_request}
+  match: {path_decoded: "(\\.\\./|\\.\\.\\\\|/etc/passwd|/etc/shadow|win\\.ini|/\\.env\\b|/\\.git/)"}
+  group_by: src_ip
+  window: 900
+  response: Check whether any matching request returned 200. If so, assume the file was read and rotate any secrets it contained.
+
+- id: LS-010
+  title: Web vulnerability scanner
+  severity: medium
+  attack: {id: T1595.002, name: "Active Scanning: Vulnerability Scanning", tactic: Reconnaissance}
+  type: match
+  where: {action: http_request}
+  match: {user_agent: "(nikto|sqlmap|nmap|masscan|wpscan|dirbuster|gobuster|ffuf|nuclei|acunetix|nessus)"}
+  group_by: src_ip
+  window: 1800
+  response: Block or rate limit the source IP; watch for follow up exploitation attempts from the same address.
+
+- id: LS-011
+  title: Excessive 404 responses (content discovery)
+  severity: low
+  attack: {id: T1595.003, name: "Active Scanning: Wordlist Scanning", tactic: Reconnaissance}
+  type: threshold
+  where: {action: http_request, status: 404}
+  group_by: src_ip
+  count: 30
+  window: 300
+  response: Rate limit the source; confirm no sensitive paths returned 200 during the scan.
+
+- id: LS-012
+  title: Encoded or suspicious PowerShell
+  severity: high
+  attack: {id: T1059.001, name: "Command and Scripting Interpreter: PowerShell", tactic: Execution}
+  type: match
+  where: {action: process_create}
+  match: {command: "(powershell|pwsh).*(\\s-e(nc|ncodedcommand)?\\s|-w(indowstyle)?\\s+hidden|downloadstring|iex\\s*\\(|invoke-expression|frombase64string|-nop\\b)"}
+  group_by: host
+  window: 600
+  response: Isolate the host, decode the command, collect the process tree and check for network connections it made.
+
+- id: LS-013
+  title: Security log cleared
+  severity: high
+  attack: {id: T1070.001, name: "Indicator Removal: Clear Windows Event Logs", tactic: Defense Evasion}
+  type: match
+  where: {action: log_cleared}
+  group_by: host
+  window: 600
+  response: Treat as likely compromise. Isolate the host and pull logs from the SIEM copy, since local logs are gone.
+
+- id: LS-014
+  title: Login outside business hours
+  severity: low
+  attack: {id: T1078, name: Valid Accounts, tactic: Initial Access}
+  type: match
+  where: {action: auth_success}
+  match: {hour: "^(0[0-5])$"}
+  group_by: user
+  window: 3600
+  response: Confirm with the user. Combine with other alerts for the same account before escalating.
+
+- id: LS-015
+  title: IDS alert (Suricata)
+  severity: medium   # raised to high when Suricata severity is 1
+  type: match
+  where: {action: ids_alert}
+  group_by: src_ip
+  window: 900
+  response: Review the signature, check the destination host for follow up activity, and tune the rule if it is a known false positive.
