@@ -1,0 +1,187 @@
+{"TimeCreated": "2026-12-01T07:32:51Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "jdoe", "IpAddress": "10.0.0.12", "LogonType": 2}
+{"TimeCreated": "2026-12-01T07:35:14Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "alice", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T07:35:15Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.12", "LogonType": 3}
+{"TimeCreated": "2026-12-01T07:37:54Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.12", "LogonType": 3}
+{"TimeCreated": "2026-12-01T07:54:18Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "jdoe", "IpAddress": "10.0.0.13", "LogonType": 2}
+{"TimeCreated": "2026-12-01T08:05:32Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "jdoe", "IpAddress": "10.0.0.22", "LogonType": 2}
+{"TimeCreated": "2026-12-01T08:14:03Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "alice", "IpAddress": "10.0.0.11", "LogonType": 2}
+{"TimeCreated": "2026-12-01T08:16:34Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "alice", "IpAddress": "10.0.0.22", "LogonType": 3}
+{"TimeCreated": "2026-12-01T08:27:30Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "alice", "IpAddress": "10.0.0.11", "LogonType": 10}
+{"TimeCreated": "2026-12-01T08:27:41Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.21", "LogonType": 3}
+{"TimeCreated": "2026-12-01T08:29:58Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "carol", "IpAddress": "10.0.0.13", "LogonType": 10}
+{"TimeCreated": "2026-12-01T08:31:30Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T08:32:15Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T08:40:28Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.22", "LogonType": 3}
+{"TimeCreated": "2026-12-01T08:40:33Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "msmith", "IpAddress": "10.0.0.14", "LogonType": 3}
+{"TimeCreated": "2026-12-01T08:45:26Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "carol", "IpAddress": "10.0.0.14", "LogonType": 2}
+{"TimeCreated": "2026-12-01T08:48:50Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.14", "LogonType": 3}
+{"TimeCreated": "2026-12-01T08:51:01Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "jdoe", "IpAddress": "10.0.0.22", "LogonType": 3}
+{"TimeCreated": "2026-12-01T08:53:46Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "jdoe", "IpAddress": "10.0.0.13", "LogonType": 3}
+{"TimeCreated": "2026-12-01T09:00:53Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T09:01:26Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T09:04:59Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T09:05:18Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "alice", "IpAddress": "10.0.0.11", "LogonType": 2}
+{"TimeCreated": "2026-12-01T09:06:49Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "jdoe", "IpAddress": "10.0.0.21", "LogonType": 10}
+{"TimeCreated": "2026-12-01T09:07:01Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "alice", "IpAddress": "10.0.0.21", "LogonType": 3}
+{"TimeCreated": "2026-12-01T09:10:23Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T09:11:39Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "alice", "IpAddress": "10.0.0.13", "LogonType": 3}
+{"TimeCreated": "2026-12-01T09:12:21Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "jdoe", "IpAddress": "10.0.0.22", "LogonType": 2}
+{"TimeCreated": "2026-12-01T09:13:07Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.22", "LogonType": 3}
+{"TimeCreated": "2026-12-01T09:17:28Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T09:26:13Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.14", "LogonType": 3}
+{"TimeCreated": "2026-12-01T09:28:27Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T09:30:55Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "carol", "IpAddress": "10.0.0.22", "LogonType": 2}
+{"TimeCreated": "2026-12-01T09:31:24Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "msmith", "IpAddress": "10.0.0.21", "LogonType": 2}
+{"TimeCreated": "2026-12-01T09:32:14Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.11", "LogonType": 3}
+{"TimeCreated": "2026-12-01T09:35:59Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.21", "LogonType": 10}
+{"TimeCreated": "2026-12-01T09:41:00Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T09:50:16Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "alice", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T09:54:25Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "carol", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T09:56:34Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "alice", "IpAddress": "10.0.0.14", "LogonType": 10}
+{"TimeCreated": "2026-12-01T09:58:28Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "alice", "IpAddress": "10.0.0.22", "LogonType": 2}
+{"TimeCreated": "2026-12-01T10:01:16Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "jdoe", "IpAddress": "10.0.0.12", "LogonType": 3}
+{"TimeCreated": "2026-12-01T10:12:58Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.11", "LogonType": 2}
+{"TimeCreated": "2026-12-01T10:26:59Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "alice", "IpAddress": "10.0.0.14", "LogonType": 10}
+{"TimeCreated": "2026-12-01T10:30:19Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T10:33:07Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.11", "LogonType": 10}
+{"TimeCreated": "2026-12-01T10:34:41Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "jdoe", "IpAddress": "10.0.0.21", "LogonType": 2}
+{"TimeCreated": "2026-12-01T10:41:02Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T10:49:46Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.21", "LogonType": 10}
+{"TimeCreated": "2026-12-01T10:51:40Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.12", "LogonType": 3}
+{"TimeCreated": "2026-12-01T11:02:13Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "alice", "IpAddress": "10.0.0.11", "LogonType": 10}
+{"TimeCreated": "2026-12-01T11:08:07Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "jdoe", "IpAddress": "10.0.0.11", "LogonType": 2}
+{"TimeCreated": "2026-12-01T11:09:28Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.11", "LogonType": 3}
+{"TimeCreated": "2026-12-01T11:09:36Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "jdoe", "IpAddress": "10.0.0.21", "LogonType": 3}
+{"TimeCreated": "2026-12-01T11:10:51Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "msmith", "IpAddress": "10.0.0.21", "LogonType": 10}
+{"TimeCreated": "2026-12-01T11:20:48Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "msmith", "IpAddress": "10.0.0.12", "LogonType": 10}
+{"TimeCreated": "2026-12-01T11:21:11Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T11:21:52Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.22", "LogonType": 2}
+{"TimeCreated": "2026-12-01T11:25:03Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T11:31:41Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "jdoe", "IpAddress": "10.0.0.14", "LogonType": 2}
+{"TimeCreated": "2026-12-01T11:40:01Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "carol", "IpAddress": "10.0.0.21", "LogonType": 10}
+{"TimeCreated": "2026-12-01T11:41:29Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.14", "LogonType": 3}
+{"TimeCreated": "2026-12-01T11:41:38Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.21", "LogonType": 10}
+{"TimeCreated": "2026-12-01T11:45:33Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T11:55:43Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T12:00:56Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "msmith", "IpAddress": "10.0.0.14", "LogonType": 10}
+{"TimeCreated": "2026-12-01T12:05:49Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "jdoe", "IpAddress": "10.0.0.12", "LogonType": 10}
+{"TimeCreated": "2026-12-01T12:08:35Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T12:13:20Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T12:18:55Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "msmith", "IpAddress": "10.0.0.22", "LogonType": 3}
+{"TimeCreated": "2026-12-01T12:19:47Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "msmith", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T12:20:56Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "carol", "IpAddress": "10.0.0.21", "LogonType": 3}
+{"TimeCreated": "2026-12-01T12:23:33Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "msmith", "IpAddress": "10.0.0.21", "LogonType": 2}
+{"TimeCreated": "2026-12-01T12:24:35Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T12:34:26Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.21", "LogonType": 2}
+{"TimeCreated": "2026-12-01T12:35:42Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "msmith", "IpAddress": "10.0.0.22", "LogonType": 2}
+{"TimeCreated": "2026-12-01T12:41:16Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "alice", "IpAddress": "10.0.0.11", "LogonType": 3}
+{"TimeCreated": "2026-12-01T12:41:51Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "alice", "IpAddress": "10.0.0.11", "LogonType": 10}
+{"TimeCreated": "2026-12-01T12:41:55Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "jdoe", "IpAddress": "10.0.0.14", "LogonType": 10}
+{"TimeCreated": "2026-12-01T12:45:09Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T12:46:24Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.11", "LogonType": 3}
+{"TimeCreated": "2026-12-01T12:50:34Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T12:53:13Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "jdoe", "IpAddress": "10.0.0.12", "LogonType": 2}
+{"TimeCreated": "2026-12-01T12:58:34Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T13:00:09Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "msmith", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T13:00:54Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "jdoe", "IpAddress": "10.0.0.13", "LogonType": 2}
+{"TimeCreated": "2026-12-01T13:03:20Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.13", "LogonType": 2}
+{"TimeCreated": "2026-12-01T13:15:07Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.21", "LogonType": 2}
+{"TimeCreated": "2026-12-01T13:22:58Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "jdoe", "IpAddress": "10.0.0.21", "LogonType": 2}
+{"TimeCreated": "2026-12-01T13:24:12Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.13", "LogonType": 10}
+{"TimeCreated": "2026-12-01T13:24:19Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T13:25:25Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T13:30:32Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T13:30:53Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T13:33:37Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "jdoe", "IpAddress": "10.0.0.21", "LogonType": 10}
+{"TimeCreated": "2026-12-01T13:41:21Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "jdoe", "IpAddress": "10.0.0.13", "LogonType": 10}
+{"TimeCreated": "2026-12-01T13:44:43Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.12", "LogonType": 3}
+{"TimeCreated": "2026-12-01T13:46:27Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "alice", "IpAddress": "10.0.0.12", "LogonType": 10}
+{"TimeCreated": "2026-12-01T13:48:05Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T13:48:51Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "jdoe", "IpAddress": "10.0.0.22", "LogonType": 2}
+{"TimeCreated": "2026-12-01T13:55:11Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "msmith", "IpAddress": "10.0.0.21", "LogonType": 3}
+{"TimeCreated": "2026-12-01T14:00:48Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "jdoe", "IpAddress": "10.0.0.14", "LogonType": 10}
+{"TimeCreated": "2026-12-01T14:05:00Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "NewProcessName": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA"}
+{"TimeCreated": "2026-12-01T14:05:19Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T14:07:28Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "jdoe", "IpAddress": "10.0.0.21", "LogonType": 3}
+{"TimeCreated": "2026-12-01T14:11:17Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "jdoe", "IpAddress": "10.0.0.12", "LogonType": 10}
+{"TimeCreated": "2026-12-01T14:13:12Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "carol", "IpAddress": "10.0.0.13", "LogonType": 3}
+{"TimeCreated": "2026-12-01T14:17:22Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.11", "LogonType": 10}
+{"TimeCreated": "2026-12-01T14:18:19Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T14:20:00Z", "EventID": 1102, "Computer": "WS-07", "SubjectUserName": "jdoe", "Message": "The audit log was cleared."}
+{"TimeCreated": "2026-12-01T14:21:29Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "alice", "IpAddress": "10.0.0.21", "LogonType": 2}
+{"TimeCreated": "2026-12-01T14:22:49Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "msmith", "IpAddress": "10.0.0.14", "LogonType": 3}
+{"TimeCreated": "2026-12-01T14:24:57Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "alice", "IpAddress": "10.0.0.13", "LogonType": 3}
+{"TimeCreated": "2026-12-01T14:26:12Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.22", "LogonType": 2}
+{"TimeCreated": "2026-12-01T14:31:03Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "alice", "IpAddress": "10.0.0.13", "LogonType": 2}
+{"TimeCreated": "2026-12-01T14:33:09Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "carol", "IpAddress": "10.0.0.11", "LogonType": 10}
+{"TimeCreated": "2026-12-01T14:33:51Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "alice", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T14:44:44Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "carol", "IpAddress": "10.0.0.11", "LogonType": 2}
+{"TimeCreated": "2026-12-01T14:47:53Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "msmith", "IpAddress": "10.0.0.13", "LogonType": 2}
+{"TimeCreated": "2026-12-01T14:53:58Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "msmith", "IpAddress": "10.0.0.14", "LogonType": 10}
+{"TimeCreated": "2026-12-01T15:08:14Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "alice", "IpAddress": "10.0.0.12", "LogonType": 2}
+{"TimeCreated": "2026-12-01T15:08:20Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T15:08:50Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.14", "LogonType": 10}
+{"TimeCreated": "2026-12-01T15:08:51Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T15:12:18Z", "EventID": 4688, "Computer": "WS-07", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T15:12:52Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.12", "LogonType": 3}
+{"TimeCreated": "2026-12-01T15:19:01Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "msmith", "IpAddress": "10.0.0.22", "LogonType": 3}
+{"TimeCreated": "2026-12-01T15:23:31Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T15:23:37Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T15:30:55Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "alice", "IpAddress": "10.0.0.21", "LogonType": 2}
+{"TimeCreated": "2026-12-01T15:32:42Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.22", "LogonType": 2}
+{"TimeCreated": "2026-12-01T15:35:53Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "msmith", "IpAddress": "10.0.0.14", "LogonType": 2}
+{"TimeCreated": "2026-12-01T15:40:27Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T15:49:58Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.14", "LogonType": 3}
+{"TimeCreated": "2026-12-01T15:52:17Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "carol", "IpAddress": "10.0.0.14", "LogonType": 10}
+{"TimeCreated": "2026-12-01T15:52:26Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "alice", "IpAddress": "10.0.0.12", "LogonType": 10}
+{"TimeCreated": "2026-12-01T15:58:25Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "jdoe", "IpAddress": "10.0.0.11", "LogonType": 3}
+{"TimeCreated": "2026-12-01T16:07:29Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T16:09:14Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T16:09:22Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T16:11:33Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "alice", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T16:12:15Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T16:20:45Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T16:21:16Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "alice", "IpAddress": "10.0.0.14", "LogonType": 2}
+{"TimeCreated": "2026-12-01T16:47:14Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T16:49:24Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "jdoe", "IpAddress": "10.0.0.13", "LogonType": 10}
+{"TimeCreated": "2026-12-01T16:50:20Z", "EventID": 4688, "Computer": "WS-11", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T16:50:37Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "jdoe", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T16:51:23Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "msmith", "IpAddress": "10.0.0.11", "LogonType": 10}
+{"TimeCreated": "2026-12-01T16:59:14Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.11", "LogonType": 3}
+{"TimeCreated": "2026-12-01T17:01:37Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "jdoe", "IpAddress": "10.0.0.21", "LogonType": 3}
+{"TimeCreated": "2026-12-01T17:06:16Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "jdoe", "IpAddress": "10.0.0.12", "LogonType": 3}
+{"TimeCreated": "2026-12-01T17:06:28Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "jdoe", "IpAddress": "10.0.0.21", "LogonType": 2}
+{"TimeCreated": "2026-12-01T17:20:48Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "carol", "IpAddress": "10.0.0.22", "LogonType": 2}
+{"TimeCreated": "2026-12-01T17:22:51Z", "EventID": 4688, "Computer": "WS-03", "SubjectUserName": "jdoe", "NewProcessName": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" /dde"}
+{"TimeCreated": "2026-12-01T17:25:03Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.12", "LogonType": 2}
+{"TimeCreated": "2026-12-01T17:25:19Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "jdoe", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T17:30:11Z", "EventID": 4624, "Computer": "WS-03", "TargetUserName": "jdoe", "IpAddress": "10.0.0.11", "LogonType": 2}
+{"TimeCreated": "2026-12-01T17:46:13Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.14", "LogonType": 10}
+{"TimeCreated": "2026-12-01T17:51:46Z", "EventID": 4624, "Computer": "WS-11", "TargetUserName": "msmith", "IpAddress": "10.0.0.21", "LogonType": 3}
+{"TimeCreated": "2026-12-01T17:52:29Z", "EventID": 4624, "Computer": "WS-07", "TargetUserName": "carol", "IpAddress": "10.0.0.22", "LogonType": 10}
+{"TimeCreated": "2026-12-01T17:54:58Z", "EventID": 4624, "Computer": "DC01", "TargetUserName": "carol", "IpAddress": "10.0.0.21", "LogonType": 2}
+{"TimeCreated": "2026-12-01T22:40:02Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:04Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:06Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:08Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:11Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:14Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:15Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:18Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:19Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:20Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:21Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:23Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:25Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:27Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:29Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:31Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:33Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:36Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:38Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:39Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:42Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:44Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:47Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:49Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
+{"TimeCreated": "2026-12-01T22:40:50Z", "EventID": 4625, "Computer": "DC01", "TargetUserName": "Administrator", "IpAddress": "10.0.0.66", "LogonType": 10}
