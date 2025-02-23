@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogSentinel Triage Report</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #070b12; --bg2: #0c121c; --panel: #0f1723; --panel2: #131d2b; --border: #1f2a3a; --border2: #2a3850;
+  --text: #dbe5f2; --dim: #7d8ba1; --accent: #22d3ee; --accent2: #818cf8;
+  --crit: #ff4d6d; --high: #ff8a3d; --med: #facc15; --low: #38bdf8; --ok: #34d399;
+  --c-auth: #818cf8; --c-web: #22d3ee; --c-win: #34d399; --c-ids: #f472b6;
+  --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 10% -10%, #0e2233 0%, transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, #1a1640 0%, transparent 55%), var(--bg);
+       color: var(--text); font: 14px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 32px 32px; mask-image: linear-gradient(to bottom, black, transparent 70%); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; position: relative; }
+.mono { font-family: var(--mono); } .dim { color: var(--dim); } .small { font-size: 12px; } .num { text-align: right; }
+header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 26px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 24px rgba(34,211,238,.35); }
+.logo svg { width: 26px; height: 26px; }
+h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+h1 span { color: var(--accent); font-family: var(--mono); font-weight: 500; font-size: 15px; margin-left: 6px; }
+h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); margin: 34px 0 12px;
+  display: flex; align-items: center; gap: 10px; }
+h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border2), transparent); }
+h4 { margin: 18px 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); font-weight: 600; }
+.meta { text-align: right; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.status { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.kpi { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; position: relative; overflow: hidden; }
+.kpi::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--accent), transparent); opacity: .7; }
+.kpi-label { font-size: 12px; color: var(--dim); }
+.kpi-value { font-size: 28px; font-weight: 600; margin: 4px 0 2px; letter-spacing: -.02em; }
+.kpi-sub { font-size: 12px; }
+.activity { width: 100%; height: auto; display: block; }
+.grid { stroke: var(--border); stroke-dasharray: 2 4; } .sep { stroke: var(--border2); } .lane-line { stroke: var(--border); }
+.axis { fill: var(--dim); font: 10px var(--mono); } .lane { font-size: 9px; }
+.dot { stroke: var(--bg); stroke-width: 1.5; }
+.dot.critical { fill: var(--crit); filter: drop-shadow(0 0 4px var(--crit)); } .dot.high { fill: var(--high); } .dot.medium { fill: var(--med); } .dot.low { fill: var(--low); }
+.legends { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.tactic-name { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); padding: 0 2px 8px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.tech { position: relative; border: 1px solid var(--border); background: var(--bg2); border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; font-size: 12px; }
+.tech .tid { display: block; font: 10px var(--mono); color: var(--dim); }
+.tech.hit { border-color: rgba(255,77,109,.55); background: linear-gradient(135deg, rgba(255,77,109,.18), rgba(255,138,61,.08)); }
+.tech.hit .tid { color: #ffb3c0; }
+.tech.empty { color: var(--dim); font-style: italic; border-style: dashed; }
+.tcount { position: absolute; right: 7px; top: 6px; font: 600 11px var(--mono); background: var(--crit); color: #fff; border-radius: 999px; padding: 0 7px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.f { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.f:hover { border-color: var(--border2); } .f.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34,211,238,.12); }
+.sw { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.sw.critical { background: var(--crit); } .sw.high { background: var(--high); } .sw.medium { background: var(--med); } .sw.low { background: var(--low); }
+.incident { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; border-left: 3px solid var(--dim); }
+.incident.critical { border-left-color: var(--crit); box-shadow: inset 4px 0 18px -10px var(--crit); } .incident.high { border-left-color: var(--high); }
+.incident.medium { border-left-color: var(--med); } .incident.low { border-left-color: var(--low); }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 54px 1fr auto; gap: 16px; align-items: center; padding: 14px 18px; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: rgba(255,255,255,.02); }
+.score { --c: var(--dim); width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--border) 0); }
+.score span { width: 38px; height: 38px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font: 600 14px var(--mono); }
+.critical .score { --c: var(--crit); } .high .score { --c: var(--high); } .medium .score { --c: var(--med); } .low .score { --c: var(--low); }
+.inc-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.entity { font-size: 15px; font-weight: 600; }
+.inc-meta { text-align: right; font-size: 12px; }
+.chain { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.arrow { color: var(--dim); font-size: 12px; }
+.badge { font: 600 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; border: 1px solid; }
+.badge.critical { color: var(--crit); border-color: rgba(255,77,109,.5); background: rgba(255,77,109,.1); }
+.badge.high { color: var(--high); border-color: rgba(255,138,61,.5); background: rgba(255,138,61,.1); }
+.badge.medium { color: var(--med); border-color: rgba(250,204,21,.45); background: rgba(250,204,21,.08); }
+.badge.low { color: var(--low); border-color: rgba(56,189,248,.45); background: rgba(56,189,248,.08); }
+.chip { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--border); margin: 0 4px 4px 0; }
+.tactic-chip { color: #c7d2fe; border-color: rgba(129,140,248,.35); background: rgba(129,140,248,.08); margin: 0; }
+.inc-body { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 4px 18px 20px 88px; border-top: 1px solid var(--border); }
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 66px; top: 6px; bottom: 6px; width: 1px; background: var(--border2); }
+.timeline li { display: grid; grid-template-columns: 58px 1fr; gap: 22px; padding: 6px 0; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: 62px; top: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--dim); box-shadow: 0 0 0 3px var(--panel); }
+.timeline li.critical::before { background: var(--crit); box-shadow: 0 0 0 3px var(--panel), 0 0 10px var(--crit); }
+.timeline li.high::before { background: var(--high); } .timeline li.medium::before { background: var(--med); } .timeline li.low::before { background: var(--low); }
+.t { font-size: 12px; color: var(--dim); padding-top: 1px; }
+.tl-title { font-weight: 500; }
+.iocs { display: grid; gap: 6px; }
+.ioc-row { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: start; }
+.ioc-k { font: 600 10px var(--mono); text-transform: uppercase; color: var(--dim); padding-top: 4px; }
+code.ioc { display: inline-block; font: 12px var(--mono); background: rgba(34,211,238,.07); color: #a5f3fc; border: 1px solid rgba(34,211,238,.22); border-radius: 6px; padding: 1px 7px; margin: 0 4px 4px 0; word-break: break-all; }
+pre.evidence { margin: 0; background: #05080d; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font: 11.5px/1.6 var(--mono); color: #9fb3c8; white-space: pre-wrap; word-break: break-all; max-height: 220px; overflow: auto; }
+.resp { margin: 0; padding-left: 18px; } .resp li { margin-bottom: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--dim); font-weight: 500; font-size: 12px; }
+footer { margin-top: 40px; color: var(--dim); font-size: 12px; text-align: center; font-family: var(--mono); }
+@media (max-width: 820px) { .inc-body { grid-template-columns: 1fr; padding-left: 18px; } summary { grid-template-columns: 48px 1fr; } .inc-meta { display: none; } .meta { text-align: left; } }
+@media print { body { background: #070b12; } details { break-inside: avoid; } }
+</style></head>
+<body><div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#04121a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3z"/><path d="M8 12h2l1.5-3 2 6 1.5-3h1"/></svg></div>
+    <div><h1>LogSentinel <span>// triage report</span></h1><div class="dim small mono">2026-12-01 00:02 → 2026-12-01 23:59 UTC</div></div>
+  </div>
+  <div class="meta"><span class="status"><i></i>analysis complete</span><br>generated 2026-12-02 14:28 UTC</div>
+</header>
+
+<section class="kpis"><div class="kpi"><div class="kpi-label">Events parsed</div><div class="kpi-value mono">3,090</div><div class="kpi-sub dim">4 log files</div></div><div class="kpi"><div class="kpi-label">Alerts</div><div class="kpi-value mono">17</div><div class="kpi-sub dim">15 rules active</div></div><div class="kpi"><div class="kpi-label">Incidents</div><div class="kpi-value mono">7</div><div class="kpi-sub dim">1 critical · 2 high</div></div><div class="kpi"><div class="kpi-label">Suspicious entities</div><div class="kpi-value mono">5</div><div class="kpi-sub dim">IPs with alerts</div></div><div class="kpi"><div class="kpi-label">Noise reduction</div><div class="kpi-value mono">99.77%</div><div class="kpi-sub dim">3,090 events → 7 incidents</div></div></section>
+
+<h2>Activity &amp; alerts</h2>
+<div class="card"><svg viewBox="0 0 1000 270" class="activity" role="img" aria-label="Events per hour with alert markers"><line x1="40" x2="1000" y1="78" y2="78" class="sep"/><line x1="40" x2="1000" y1="206.0" y2="206.0" class="grid"/><text x="34" y="209.0" class="axis" text-anchor="end">59</text><line x1="40" x2="1000" y1="168.0" y2="168.0" class="grid"/><text x="34" y="171.0" class="axis" text-anchor="end">118</text><line x1="40" x2="1000" y1="130.0" y2="130.0" class="grid"/><text x="34" y="133.0" class="axis" text-anchor="end">177</text><line x1="40" x2="1000" y1="92.0" y2="92.0" class="grid"/><text x="34" y="95.0" class="axis" text-anchor="end">236</text><rect x="41.5" y="187.3" width="37.0" height="56.7" rx="1.5" fill="var(--c-web)"><title>00:00 web: 88 events</title></rect><text x="60.0" y="262" class="axis" text-anchor="middle">00:00</text><rect x="81.5" y="226.0" width="37.0" height="18.0" rx="1.5" fill="var(--c-auth)"><title>01:00 auth: 28 events</title></rect><rect x="81.5" y="158.3" width="37.0" height="67.6" rx="1.5" fill="var(--c-web)"><title>01:00 web: 105 events</title></rect><rect x="121.5" y="205.4" width="37.0" height="38.6" rx="1.5" fill="var(--c-auth)"><title>02:00 auth: 60 events</title></rect><rect x="121.5" y="130.0" width="37.0" height="75.4" rx="1.5" fill="var(--c-web)"><title>02:00 web: 117 events</title></rect><text x="140.0" y="262" class="axis" text-anchor="middle">02:00</text><rect x="161.5" y="180.9" width="37.0" height="63.1" rx="1.5" fill="var(--c-web)"><title>03:00 web: 98 events</title></rect><rect x="201.5" y="231.8" width="37.0" height="12.2" rx="1.5" fill="var(--c-auth)"><title>04:00 auth: 19 events</title></rect><rect x="201.5" y="168.6" width="37.0" height="63.1" rx="1.5" fill="var(--c-web)"><title>04:00 web: 98 events</title></rect><text x="220.0" y="262" class="axis" text-anchor="middle">04:00</text><rect x="241.5" y="173.2" width="37.0" height="70.8" rx="1.5" fill="var(--c-web)"><title>05:00 web: 110 events</title></rect><rect x="281.5" y="177.0" width="37.0" height="67.0" rx="1.5" fill="var(--c-web)"><title>06:00 web: 104 events</title></rect><text x="300.0" y="262" class="axis" text-anchor="middle">06:00</text><rect x="321.5" y="172.5" width="37.0" height="71.5" rx="1.5" fill="var(--c-web)"><title>07:00 web: 111 events</title></rect><rect x="321.5" y="169.3" width="37.0" height="3.2" rx="1.5" fill="var(--c-win)"><title>07:00 windows: 5 events</title></rect><rect x="361.5" y="232.4" width="37.0" height="11.6" rx="1.5" fill="var(--c-auth)"><title>08:00 auth: 18 events</title></rect><rect x="361.5" y="155.1" width="37.0" height="77.3" rx="1.5" fill="var(--c-web)"><title>08:00 web: 120 events</title></rect><rect x="361.5" y="146.1" width="37.0" height="9.0" rx="1.5" fill="var(--c-win)"><title>08:00 windows: 14 events</title></rect><text x="380.0" y="262" class="axis" text-anchor="middle">08:00</text><rect x="401.5" y="235.0" width="37.0" height="9.0" rx="1.5" fill="var(--c-auth)"><title>09:00 auth: 14 events</title></rect><rect x="401.5" y="164.1" width="37.0" height="70.8" rx="1.5" fill="var(--c-web)"><title>09:00 web: 110 events</title></rect><rect x="401.5" y="150.0" width="37.0" height="14.2" rx="1.5" fill="var(--c-win)"><title>09:00 windows: 22 events</title></rect><rect x="441.5" y="227.9" width="37.0" height="16.1" rx="1.5" fill="var(--c-auth)"><title>10:00 auth: 25 events</title></rect><rect x="441.5" y="171.9" width="37.0" height="56.0" rx="1.5" fill="var(--c-web)"><title>10:00 web: 87 events</title></rect><rect x="441.5" y="166.1" width="37.0" height="5.8" rx="1.5" fill="var(--c-win)"><title>10:00 windows: 9 events</title></rect><text x="460.0" y="262" class="axis" text-anchor="middle">10:00</text><rect x="481.5" y="224.0" width="37.0" height="20.0" rx="1.5" fill="var(--c-auth)"><title>11:00 auth: 31 events</title></rect><rect x="481.5" y="102.9" width="37.0" height="121.1" rx="1.5" fill="var(--c-web)"><title>11:00 web: 188 events</title></rect><rect x="481.5" y="93.3" width="37.0" height="9.7" rx="1.5" fill="var(--c-win)"><title>11:00 windows: 15 events</title></rect><rect x="481.5" y="92.0" width="37.0" height="1.3" rx="1.5" fill="var(--c-ids)"><title>11:00 suricata: 2 events</title></rect><rect x="521.5" y="232.4" width="37.0" height="11.6" rx="1.5" fill="var(--c-auth)"><title>12:00 auth: 18 events</title></rect><rect x="521.5" y="175.1" width="37.0" height="57.3" rx="1.5" fill="var(--c-web)"><title>12:00 web: 89 events</title></rect><rect x="521.5" y="162.8" width="37.0" height="12.2" rx="1.5" fill="var(--c-win)"><title>12:00 windows: 19 events</title></rect><text x="540.0" y="262" class="axis" text-anchor="middle">12:00</text><rect x="561.5" y="235.0" width="37.0" height="9.0" rx="1.5" fill="var(--c-auth)"><title>13:00 auth: 14 events</title></rect><rect x="561.5" y="152.5" width="37.0" height="82.4" rx="1.5" fill="var(--c-web)"><title>13:00 web: 128 events</title></rect><rect x="561.5" y="141.6" width="37.0" height="10.9" rx="1.5" fill="var(--c-win)"><title>13:00 windows: 17 events</title></rect><rect x="601.5" y="234.3" width="37.0" height="9.7" rx="1.5" fill="var(--c-auth)"><title>14:00 auth: 15 events</title></rect><rect x="601.5" y="164.8" width="37.0" height="69.6" rx="1.5" fill="var(--c-web)"><title>14:00 web: 108 events</title></rect><rect x="601.5" y="152.5" width="37.0" height="12.2" rx="1.5" fill="var(--c-win)"><title>14:00 windows: 19 events</title></rect><text x="620.0" y="262" class="axis" text-anchor="middle">14:00</text><rect x="641.5" y="225.3" width="37.0" height="18.7" rx="1.5" fill="var(--c-auth)"><title>15:00 auth: 29 events</title></rect><rect x="641.5" y="156.4" width="37.0" height="68.9" rx="1.5" fill="var(--c-web)"><title>15:00 web: 107 events</title></rect><rect x="641.5" y="145.5" width="37.0" height="10.9" rx="1.5" fill="var(--c-win)"><title>15:00 windows: 17 events</title></rect><rect x="681.5" y="234.3" width="37.0" height="9.7" rx="1.5" fill="var(--c-auth)"><title>16:00 auth: 15 events</title></rect><rect x="681.5" y="166.7" width="37.0" height="67.6" rx="1.5" fill="var(--c-web)"><title>16:00 web: 105 events</title></rect><rect x="681.5" y="158.3" width="37.0" height="8.4" rx="1.5" fill="var(--c-win)"><title>16:00 windows: 13 events</title></rect><text x="700.0" y="262" class="axis" text-anchor="middle">16:00</text><rect x="721.5" y="236.9" width="37.0" height="7.1" rx="1.5" fill="var(--c-auth)"><title>17:00 auth: 11 events</title></rect><rect x="721.5" y="180.2" width="37.0" height="56.7" rx="1.5" fill="var(--c-web)"><title>17:00 web: 88 events</title></rect><rect x="721.5" y="172.5" width="37.0" height="7.7" rx="1.5" fill="var(--c-win)"><title>17:00 windows: 12 events</title></rect><rect x="761.5" y="233.1" width="37.0" height="10.9" rx="1.5" fill="var(--c-auth)"><title>18:00 auth: 17 events</title></rect><rect x="761.5" y="168.0" width="37.0" height="65.1" rx="1.5" fill="var(--c-web)"><title>18:00 web: 101 events</title></rect><text x="780.0" y="262" class="axis" text-anchor="middle">18:00</text><rect x="801.5" y="183.5" width="37.0" height="60.5" rx="1.5" fill="var(--c-web)"><title>19:00 web: 94 events</title></rect><rect x="841.5" y="169.3" width="37.0" height="74.7" rx="1.5" fill="var(--c-web)"><title>20:00 web: 116 events</title></rect><text x="860.0" y="262" class="axis" text-anchor="middle">20:00</text><rect x="881.5" y="186.7" width="37.0" height="57.3" rx="1.5" fill="var(--c-web)"><title>21:00 web: 89 events</title></rect><rect x="921.5" y="172.5" width="37.0" height="71.5" rx="1.5" fill="var(--c-web)"><title>22:00 web: 111 events</title></rect><rect x="921.5" y="156.4" width="37.0" height="16.1" rx="1.5" fill="var(--c-win)"><title>22:00 windows: 25 events</title></rect><text x="940.0" y="262" class="axis" text-anchor="middle">22:00</text><rect x="961.5" y="169.9" width="37.0" height="74.1" rx="1.5" fill="var(--c-web)"><title>23:00 web: 115 events</title></rect><text x="34" y="17" class="axis lane" text-anchor="end">CRIT</text><line x1="40" x2="1000" y1="14" y2="14" class="lane-line"/><text x="34" y="31" class="axis lane" text-anchor="end">HIGH</text><line x1="40" x2="1000" y1="28" y2="28" class="lane-line"/><text x="34" y="45" class="axis lane" text-anchor="end">MED</text><line x1="40" x2="1000" y1="42" y2="42" class="lane-line"/><text x="34" y="59" class="axis lane" text-anchor="end">LOW</text><line x1="40" x2="1000" y1="56" y2="56" class="lane-line"/><circle cx="93.6" cy="28" r="5" class="dot high"><title>01:20:25 SQL injection attempt (3 events)</title></circle><circle cx="93.9" cy="28" r="5" class="dot high"><title>01:20:54 Path traversal / sensitive file access (3 events)</title></circle><circle cx="112.0" cy="28" r="5" class="dot high"><title>01:48:02 SSH / RDP brute force (22 events)</title></circle><circle cx="112.0" cy="14" r="5" class="dot critical"><title>01:48:02 Successful login after brute force (23 events)</title></circle><circle cx="113.0" cy="56" r="5" class="dot low"><title>01:49:33 Login outside business hours (1 events)</title></circle><circle cx="115.0" cy="42" r="5" class="dot medium"><title>01:52:34 Local account created (1 events)</title></circle><circle cx="115.7" cy="28" r="5" class="dot high"><title>01:53:34 Account added to admin group (2 events)</title></circle><circle cx="122.0" cy="28" r="5" class="dot high"><title>02:03:02 SSH / RDP brute force (60 events)</title></circle><circle cx="207.1" cy="28" r="5" class="dot high"><title>04:10:43 SSH / RDP brute force (19 events)</title></circle><circle cx="207.1" cy="28" r="5" class="dot high"><title>04:10:43 Password spraying (19 events)</title></circle><circle cx="499.6" cy="42" r="5" class="dot medium"><title>11:29:20 IDS: ET SCAN Possible Nmap User-Agent Observed (2 events)</title></circle><circle cx="500.0" cy="42" r="5" class="dot medium"><title>11:30:01 Web vulnerability scanner (80 events)</title></circle><circle cx="500.0" cy="56" r="5" class="dot low"><title>11:30:01 Excessive 404 responses (content discovery) (80 events)</title></circle><circle cx="603.3" cy="28" r="5" class="dot high"><title>14:05:00 Encoded or suspicious PowerShell (1 events)</title></circle><circle cx="613.3" cy="28" r="5" class="dot high"><title>14:20:00 Security log cleared (1 events)</title></circle><circle cx="648.0" cy="42" r="5" class="dot medium"><title>15:12:00 Sudo access denied (1 events)</title></circle><circle cx="946.7" cy="28" r="5" class="dot high"><title>22:40:02 SSH / RDP brute force (25 events)</title></circle></svg><div class="legends"><span class="legend"><i style="background:var(--c-auth)"></i>auth <span class="mono dim">314</span></span><span class="legend"><i style="background:var(--c-web)"></i>web <span class="mono dim">2,587</span></span><span class="legend"><i style="background:var(--c-win)"></i>windows <span class="mono dim">187</span></span><span class="legend"><i style="background:var(--c-ids)"></i>suricata <span class="mono dim">2</span></span><span class="legend dim">● dots are alerts by severity lane</span></div></div>
+
+<h2>MITRE ATT&amp;CK coverage</h2>
+<div class="card"><div class="matrix"><div class="tactic"><div class="tactic-name">Reconnaissance</div><div class="tech hit" title="LS-010"><span class="tid">T1595.002</span><span class="tname">Vulnerability Scanning</span><span class=tcount>1</span></div><div class="tech hit" title="LS-011"><span class="tid">T1595.003</span><span class="tname">Wordlist Scanning</span><span class=tcount>1</span></div></div><div class="tactic"><div class="tactic-name">Initial Access</div><div class="tech hit" title="LS-003, LS-014"><span class="tid">T1078</span><span class="tname">Valid Accounts</span><span class=tcount>2</span></div><div class="tech hit" title="LS-007, LS-008, LS-009"><span class="tid">T1190</span><span class="tname">Exploit Public-Facing Application</span><span class=tcount>2</span></div></div><div class="tactic"><div class="tactic-name">Execution</div><div class="tech hit" title="LS-012"><span class="tid">T1059.001</span><span class="tname">PowerShell</span><span class=tcount>1</span></div></div><div class="tactic"><div class="tactic-name">Persistence</div><div class="tech hit" title="LS-005"><span class="tid">T1136.001</span><span class="tname">Local Account</span><span class=tcount>1</span></div><div class="tech hit" title="LS-006"><span class="tid">T1098</span><span class="tname">Account Manipulation</span><span class=tcount>1</span></div></div><div class="tactic"><div class="tactic-name">Privilege Escalation</div><div class="tech hit" title="LS-004"><span class="tid">T1548.003</span><span class="tname">Sudo</span><span class=tcount>1</span></div></div><div class="tactic"><div class="tactic-name">Defense Evasion</div><div class="tech hit" title="LS-013"><span class="tid">T1070.001</span><span class="tname">Clear Windows Event Logs</span><span class=tcount>1</span></div></div><div class="tactic"><div class="tactic-name">Credential Access</div><div class="tech hit" title="LS-001"><span class="tid">T1110.001</span><span class="tname">Password Guessing</span><span class=tcount>4</span></div><div class="tech hit" title="LS-002"><span class="tid">T1110.003</span><span class="tname">Password Spraying</span><span class=tcount>1</span></div></div><div class="tactic"><div class="tactic-name">Discovery</div><div class="tech empty">not covered</div></div><div class="tactic"><div class="tactic-name">Lateral Movement</div><div class="tech empty">not covered</div></div><div class="tactic"><div class="tactic-name">Exfiltration</div><div class="tech empty">not covered</div></div></div><div class="legends dim"><span>Bordered red = technique detected in this dataset · number = alerts</span></div></div>
+
+<h2>Incident queue</h2>
+<div class="filters"><button class="f active" data-f="all">All</button><button class="f" data-f="critical"><i class="sw critical"></i>Critical <span class="mono">1</span></button><button class="f" data-f="high"><i class="sw high"></i>High <span class="mono">2</span></button><button class="f" data-f="medium"><i class="sw medium"></i>Medium <span class="mono">4</span></button><button class="f" data-f="low"><i class="sw low"></i>Low <span class="mono">0</span></button></div>
+<div id="incidents">
+<details class="incident critical" data-sev="critical" open>
+  <summary>
+    <div class="score" style="--p:100"><span>42</span></div>
+    <div class="inc-head">
+      <div class="inc-title"><span class="mono dim">INC-001</span> <span class="entity mono">198.51.100.23</span>
+        <span class="badge critical">critical</span></div>
+      <div class="chain"><span class="chip tactic-chip">Initial Access</span><span class="arrow">→</span><span class="chip tactic-chip">Credential Access</span><span class="arrow">→</span><span class="chip tactic-chip">Persistence</span></div>
+    </div>
+    <div class="inc-meta mono dim">01:20 → 01:53<br>7 alerts</div>
+  </summary>
+  <div class="inc-body">
+    <div>
+      <h4>Attack timeline</h4>
+      <ol class="timeline"><li class="high"><span class="t mono">01:20:25</span><div><div class="tl-title">SQL injection attempt <span class="badge high">high</span></div><div class="dim small"><span class="mono">LS-007</span> · 3 events <span class="mono dim">T1190</span></div></div></li><li class="high"><span class="t mono">01:20:54</span><div><div class="tl-title">Path traversal / sensitive file access <span class="badge high">high</span></div><div class="dim small"><span class="mono">LS-009</span> · 3 events <span class="mono dim">T1190</span></div></div></li><li class="high"><span class="t mono">01:48:02</span><div><div class="tl-title">SSH / RDP brute force <span class="badge high">high</span></div><div class="dim small"><span class="mono">LS-001</span> · 22 events <span class="mono dim">T1110.001</span></div></div></li><li class="critical"><span class="t mono">01:48:02</span><div><div class="tl-title">Successful login after brute force <span class="badge critical">critical</span></div><div class="dim small"><span class="mono">LS-003</span> · 23 events <span class="mono dim">T1078</span></div></div></li><li class="low"><span class="t mono">01:49:33</span><div><div class="tl-title">Login outside business hours <span class="badge low">low</span></div><div class="dim small"><span class="mono">LS-014</span> · 1 event <span class="mono dim">T1078</span></div></div></li><li class="medium"><span class="t mono">01:52:34</span><div><div class="tl-title">Local account created <span class="badge medium">medium</span></div><div class="dim small"><span class="mono">LS-005</span> · 1 event <span class="mono dim">T1136.001</span> · <em>same host web01 within 2 h</em></div></div></li><li class="high"><span class="t mono">01:53:34</span><div><div class="tl-title">Account added to admin group <span class="badge high">high</span></div><div class="dim small"><span class="mono">LS-006</span> · 2 events <span class="mono dim">T1098</span> · <em>same host web01 within 2 h</em></div></div></li></ol>
+      <h4>Recommended response</h4>
+      <ul class="resp"><li><span class="mono dim">LS-003</span> Treat the account as compromised. Disable it, kill active sessions, reset credentials, and review everything done after the login. Escalate to L2 immediately.</li><li><span class="mono dim">LS-007</span> Block the source IP at the WAF, check responses with status 200 and large size for data leakage, review the application for parameterised queries.</li><li><span class="mono dim">LS-009</span> Check whether any matching request returned 200. If so, assume the file was read and rotate any secrets it contained.</li><li><span class="mono dim">LS-001</span> Block the source IP at the firewall, check whether any login from it succeeded, confirm the targeted account is not compromised.</li><li><span class="mono dim">LS-006</span> Verify the change was approved. Remove unapproved admin membership and review the actor&#x27;s recent activity.</li><li><span class="mono dim">LS-005</span> Verify the account against a change ticket. Unknown accounts should be disabled and investigated.</li><li><span class="mono dim">LS-014</span> Confirm with the user. Combine with other alerts for the same account before escalating.</li></ul>
+    </div>
+    <div>
+      <h4>Indicators of compromise</h4>
+      <div class="iocs"><div class="ioc-row"><span class="ioc-k">ips</span><div><code class="ioc">198.51.100.23</code></div></div><div class="ioc-row"><span class="ioc-k">users</span><div><code class="ioc">admin</code><code class="ioc">backdoor</code><code class="ioc">deploy</code></div></div><div class="ioc-row"><span class="ioc-k">hosts</span><div><code class="ioc">web01</code></div></div><div class="ioc-row"><span class="ioc-k">urls</span><div><code class="ioc">/.env</code><code class="ioc">/.git/config</code><code class="ioc">/download?file=../../../../etc/passwd</code><code class="ioc">/products?id=3%20OR%201=1</code><code class="ioc">/products?id=3%20UNION%20SELECT%20username,password%20FROM%20users--</code><code class="ioc">/products?id=3;%20DROP%20TABLE%20users</code></div></div></div>
+      <h4>Evidence</h4>
+      <pre class="evidence">198.51.100.23 - - [01/Dec/2026:01:20:25 +0000] &quot;GET /products?id=3%20OR%201=1 HTTP/1.1&quot; 200 8903 &quot;-&quot; &quot;Mozilla/5.0 (X11; Linux x86_64)&quot;
+198.51.100.23 - - [01/Dec/2026:01:20:34 +0000] &quot;GET /products?id=3%20UNION%20SELECT%20username,password%20FROM%20users-- HTTP/1.1&quot; 200 2066 &quot;-&quot; &quot;Mozilla/5.0 (X11; Linux x86_64)&quot;
+198.51.100.23 - - [01/Dec/2026:01:20:54 +0000] &quot;GET /download?file=../../../../etc/passwd HTTP/1.1&quot; 200 630 &quot;-&quot; &quot;Mozilla/5.0 (X11; Linux x86_64)&quot;
+198.51.100.23 - - [01/Dec/2026:01:20:59 +0000] &quot;GET /.env HTTP/1.1&quot; 404 512 &quot;-&quot; &quot;Mozilla/5.0 (X11; Linux x86_64)&quot;
+Dec  1 01:48:02 web01 sshd[8877]: Failed password for admin from 198.51.100.23 port 57087 ssh2
+Dec  1 01:48:04 web01 sshd[8889]: Failed password for admin from 198.51.100.23 port 36293 ssh2
+Dec  1 01:48:02 web01 sshd[8877]: Failed password for admin from 198.51.100.23 port 57087 ssh2
+Dec  1 01:48:04 web01 sshd[8889]: Failed password for admin from 198.51.100.23 port 36293 ssh2
+Dec  1 01:49:33 web01 sshd[9327]: Accepted password for deploy from 198.51.100.23 port 51544 ssh2
+Dec  1 01:52:34 web01 useradd[9345]: new user: name=backdoor, UID=1007, GID=1007, home=/home/backdoor, shell=/bin/bash, from=/dev/pts/1
+Dec  1 01:53:34 web01 usermod[9361]: add &#x27;backdoor&#x27; to group &#x27;sudo&#x27;
+Dec  1 01:53:34 web01 usermod[9371]: add &#x27;backdoor&#x27; to shadow group &#x27;sudo&#x27;</pre>
+      <h4>MITRE ATT&amp;CK</h4>
+      <div><span class="chip">T1190 Exploit Public-Facing Application</span><span class="chip">T1110.001 Brute Force: Password Guessing</span><span class="chip">T1078 Valid Accounts</span><span class="chip">T1136.001 Create Account: Local Account</span><span class="chip">T1098 Account Manipulation</span></div>
+    </div>
+  </div>
+</details>
+<details class="incident high" data-sev="high" >
+  <summary>
+    <div class="score" style="--p:35"><span>14</span></div>
+    <div class="inc-head">
+      <div class="inc-title"><span class="mono dim">INC-002</span> <span class="entity mono">host:WS-07</span>
+        <span class="badge high">high</span></div>
+      <div class="chain"><span class="chip tactic-chip">Execution</span><span class="arrow">→</span><span class="chip tactic-chip">Defense Evasion</span></div>
+    </div>
+    <div class="inc-meta mono dim">14:05 → 14:20<br>2 alerts</div>
+  </summary>
+  <div class="inc-body">
+    <div>
+      <h4>Attack timeline</h4>
+      <ol class="timeline"><li class="high"><span class="t mono">14:05:00</span><div><div class="tl-title">Encoded or suspicious PowerShell <span class="badge high">high</span></div><div class="dim small"><span class="mono">LS-012</span> · 1 event <span class="mono dim">T1059.001</span></div></div></li><li class="high"><span class="t mono">14:20:00</span><div><div class="tl-title">Security log cleared <span class="badge high">high</span></div><div class="dim small"><span class="mono">LS-013</span> · 1 event <span class="mono dim">T1070.001</span></div></div></li></ol>
+      <h4>Recommended response</h4>
+      <ul class="resp"><li><span class="mono dim">LS-012</span> Isolate the host, decode the command, collect the process tree and check for network connections it made.</li><li><span class="mono dim">LS-013</span> Treat as likely compromise. Isolate the host and pull logs from the SIEM copy, since local logs are gone.</li></ul>
+    </div>
+    <div>
+      <h4>Indicators of compromise</h4>
+      <div class="iocs"><div class="ioc-row"><span class="ioc-k">users</span><div><code class="ioc">jdoe</code></div></div><div class="ioc-row"><span class="ioc-k">hosts</span><div><code class="ioc">WS-07</code></div></div><div class="ioc-row"><span class="ioc-k">commands</span><div><code class="ioc">powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFc</code></div></div></div>
+      <h4>Evidence</h4>
+      <pre class="evidence">{&quot;TimeCreated&quot;: &quot;2026-12-01T14:05:00Z&quot;, &quot;EventID&quot;: 4688, &quot;Computer&quot;: &quot;WS-07&quot;, &quot;SubjectUserName&quot;: &quot;jdoe&quot;, &quot;ParentImage&quot;: &quot;C:\\Windows\\System32\\cmd.exe&quot;, &quot;NewProcessName&quot;: &quot;C:\\Windows\\System32\\Wind
+{&quot;TimeCreated&quot;: &quot;2026-12-01T14:20:00Z&quot;, &quot;EventID&quot;: 1102, &quot;Computer&quot;: &quot;WS-07&quot;, &quot;SubjectUserName&quot;: &quot;jdoe&quot;, &quot;Message&quot;: &quot;The audit log was cleared.&quot;}</pre>
+      <h4>MITRE ATT&amp;CK</h4>
+      <div><span class="chip">T1059.001 Command and Scripting Interpreter: PowerShell</span><span class="chip">T1070.001 Indicator Removal: Clear Windows Event Logs</span></div>
+    </div>
+  </div>
+</details>
+<details class="incident high" data-sev="high" >
+  <summary>
+    <div class="score" style="--p:30"><span>12</span></div>
+    <div class="inc-head">
+      <div class="inc-title"><span class="mono dim">INC-003</span> <span class="entity mono">192.0.2.77</span>
+        <span class="badge high">high</span></div>
+      <div class="chain"><span class="chip tactic-chip">Credential Access</span></div>
+    </div>
+    <div class="inc-meta mono dim">04:10 → 04:17<br>2 alerts</div>
+  </summary>
+  <div class="inc-body">
+    <div>
+      <h4>Attack timeline</h4>
+      <ol class="timeline"><li class="high"><span class="t mono">04:10:43</span><div><div class="tl-title">SSH / RDP brute force <span class="badge high">high</span></div><div class="dim small"><span class="mono">LS-001</span> · 19 events <span class="mono dim">T1110.001</span></div></div></li><li class="high"><span class="t mono">04:10:43</span><div><div class="tl-title">Password spraying <span class="badge high">high</span></div><div class="dim small"><span class="mono">LS-002</span> · 19 events <span class="mono dim">T1110.003</span></div></div></li></ol>
+      <h4>Recommended response</h4>
+      <ul class="resp"><li><span class="mono dim">LS-001</span> Block the source IP at the firewall, check whether any login from it succeeded, confirm the targeted account is not compromised.</li><li><span class="mono dim">LS-002</span> Block the source IP, review every targeted account for successful logins, enforce MFA and lockout policy.</li></ul>
+    </div>
+    <div>
+      <h4>Indicators of compromise</h4>
+      <div class="iocs"><div class="ioc-row"><span class="ioc-k">ips</span><div><code class="ioc">192.0.2.77</code></div></div><div class="ioc-row"><span class="ioc-k">users</span><div><code class="ioc">admin</code><code class="ioc">alice</code><code class="ioc">git</code><code class="ioc">guest</code><code class="ioc">jenkins</code><code class="ioc">oracle</code><code class="ioc">postgres</code><code class="ioc">support</code><span class="dim small"> +2 more</span></div></div><div class="ioc-row"><span class="ioc-k">hosts</span><div><code class="ioc">web01</code></div></div></div>
+      <h4>Evidence</h4>
+      <pre class="evidence">Dec  1 04:10:43 web01 sshd[9372]: Invalid user admin from 192.0.2.77 port 43947
+Dec  1 04:10:43 web01 sshd[9409]: Failed password for invalid user admin from 192.0.2.77 port 33405 ssh2
+Dec  1 04:10:43 web01 sshd[9372]: Invalid user admin from 192.0.2.77 port 43947
+Dec  1 04:10:43 web01 sshd[9409]: Failed password for invalid user admin from 192.0.2.77 port 33405 ssh2</pre>
+      <h4>MITRE ATT&amp;CK</h4>
+      <div><span class="chip">T1110.001 Brute Force: Password Guessing</span><span class="chip">T1110.003 Brute Force: Password Spraying</span></div>
+    </div>
+  </div>
+</details>
+<details class="incident medium" data-sev="medium" >
+  <summary>
+    <div class="score" style="--p:17"><span>7</span></div>
+    <div class="inc-head">
+      <div class="inc-title"><span class="mono dim">INC-004</span> <span class="entity mono">45.33.32.156</span>
+        <span class="badge medium">medium</span></div>
+      <div class="chain"><span class="chip tactic-chip">Reconnaissance</span></div>
+    </div>
+    <div class="inc-meta mono dim">11:29 → 11:31<br>3 alerts</div>
+  </summary>
+  <div class="inc-body">
+    <div>
+      <h4>Attack timeline</h4>
+      <ol class="timeline"><li class="medium"><span class="t mono">11:29:20</span><div><div class="tl-title">IDS: ET SCAN Possible Nmap User-Agent Observed <span class="badge medium">medium</span></div><div class="dim small"><span class="mono">LS-015</span> · 2 events </div></div></li><li class="medium"><span class="t mono">11:30:01</span><div><div class="tl-title">Web vulnerability scanner <span class="badge medium">medium</span></div><div class="dim small"><span class="mono">LS-010</span> · 80 events <span class="mono dim">T1595.002</span></div></div></li><li class="low"><span class="t mono">11:30:01</span><div><div class="tl-title">Excessive 404 responses (content discovery) <span class="badge low">low</span></div><div class="dim small"><span class="mono">LS-011</span> · 80 events <span class="mono dim">T1595.003</span></div></div></li></ol>
+      <h4>Recommended response</h4>
+      <ul class="resp"><li><span class="mono dim">LS-015</span> Review the signature, check the destination host for follow up activity, and tune the rule if it is a known false positive.</li><li><span class="mono dim">LS-010</span> Block or rate limit the source IP; watch for follow up exploitation attempts from the same address.</li><li><span class="mono dim">LS-011</span> Rate limit the source; confirm no sensitive paths returned 200 during the scan.</li></ul>
+    </div>
+    <div>
+      <h4>Indicators of compromise</h4>
+      <div class="iocs"><div class="ioc-row"><span class="ioc-k">ips</span><div><code class="ioc">45.33.32.156</code></div></div><div class="ioc-row"><span class="ioc-k">hosts</span><div><code class="ioc">sensor01</code><code class="ioc">web01</code></div></div></div>
+      <h4>Evidence</h4>
+      <pre class="evidence">{&quot;timestamp&quot;: &quot;2026-12-01T11:29:20.000000+0000&quot;, &quot;event_type&quot;: &quot;alert&quot;, &quot;src_ip&quot;: &quot;45.33.32.156&quot;, &quot;src_port&quot;: 44699, &quot;dest_ip&quot;: &quot;10.0.0.5&quot;, &quot;dest_port&quot;: 80, &quot;proto&quot;: &quot;TCP&quot;, &quot;host&quot;: &quot;sensor01&quot;, &quot;alert&quot;
+{&quot;timestamp&quot;: &quot;2026-12-01T11:31:37.000000+0000&quot;, &quot;event_type&quot;: &quot;alert&quot;, &quot;src_ip&quot;: &quot;45.33.32.156&quot;, &quot;src_port&quot;: 30527, &quot;dest_ip&quot;: &quot;10.0.0.5&quot;, &quot;dest_port&quot;: 80, &quot;proto&quot;: &quot;TCP&quot;, &quot;host&quot;: &quot;sensor01&quot;, &quot;alert&quot;
+45.33.32.156 - - [01/Dec/2026:11:30:01 +0000] &quot;GET /admin/ HTTP/1.1&quot; 404 196 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000000)&quot;
+45.33.32.156 - - [01/Dec/2026:11:30:02 +0000] &quot;GET /backup.zip HTTP/1.1&quot; 404 196 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)&quot;
+45.33.32.156 - - [01/Dec/2026:11:30:01 +0000] &quot;GET /admin/ HTTP/1.1&quot; 404 196 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000000)&quot;
+45.33.32.156 - - [01/Dec/2026:11:30:02 +0000] &quot;GET /backup.zip HTTP/1.1&quot; 404 196 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)&quot;</pre>
+      <h4>MITRE ATT&amp;CK</h4>
+      <div><span class="chip">T1595.002 Active Scanning: Vulnerability Scanning</span><span class="chip">T1595.003 Active Scanning: Wordlist Scanning</span></div>
+    </div>
+  </div>
+</details>
+<details class="incident medium" data-sev="medium" >
+  <summary>
+    <div class="score" style="--p:15"><span>6</span></div>
+    <div class="inc-head">
+      <div class="inc-title"><span class="mono dim">INC-005</span> <span class="entity mono">203.0.113.45</span>
+        <span class="badge medium">medium</span></div>
+      <div class="chain"><span class="chip tactic-chip">Credential Access</span></div>
+    </div>
+    <div class="inc-meta mono dim">02:03 → 02:05<br>1 alert</div>
+  </summary>
+  <div class="inc-body">
+    <div>
+      <h4>Attack timeline</h4>
+      <ol class="timeline"><li class="high"><span class="t mono">02:03:02</span><div><div class="tl-title">SSH / RDP brute force <span class="badge high">high</span></div><div class="dim small"><span class="mono">LS-001</span> · 60 events <span class="mono dim">T1110.001</span></div></div></li></ol>
+      <h4>Recommended response</h4>
+      <ul class="resp"><li><span class="mono dim">LS-001</span> Block the source IP at the firewall, check whether any login from it succeeded, confirm the targeted account is not compromised.</li></ul>
+    </div>
+    <div>
+      <h4>Indicators of compromise</h4>
+      <div class="iocs"><div class="ioc-row"><span class="ioc-k">ips</span><div><code class="ioc">203.0.113.45</code></div></div><div class="ioc-row"><span class="ioc-k">users</span><div><code class="ioc">root</code></div></div><div class="ioc-row"><span class="ioc-k">hosts</span><div><code class="ioc">web01</code></div></div></div>
+      <h4>Evidence</h4>
+      <pre class="evidence">Dec  1 02:03:02 web01 sshd[7529]: Failed password for root from 203.0.113.45 port 30511 ssh2
+Dec  1 02:03:06 web01 sshd[7560]: Failed password for root from 203.0.113.45 port 42169 ssh2</pre>
+      <h4>MITRE ATT&amp;CK</h4>
+      <div><span class="chip">T1110.001 Brute Force: Password Guessing</span></div>
+    </div>
+  </div>
+</details>
+<details class="incident medium" data-sev="medium" >
+  <summary>
+    <div class="score" style="--p:15"><span>6</span></div>
+    <div class="inc-head">
+      <div class="inc-title"><span class="mono dim">INC-006</span> <span class="entity mono">10.0.0.66</span>
+        <span class="badge medium">medium</span></div>
+      <div class="chain"><span class="chip tactic-chip">Credential Access</span></div>
+    </div>
+    <div class="inc-meta mono dim">22:40 → 22:40<br>1 alert</div>
+  </summary>
+  <div class="inc-body">
+    <div>
+      <h4>Attack timeline</h4>
+      <ol class="timeline"><li class="high"><span class="t mono">22:40:02</span><div><div class="tl-title">SSH / RDP brute force <span class="badge high">high</span></div><div class="dim small"><span class="mono">LS-001</span> · 25 events <span class="mono dim">T1110.001</span></div></div></li></ol>
+      <h4>Recommended response</h4>
+      <ul class="resp"><li><span class="mono dim">LS-001</span> Block the source IP at the firewall, check whether any login from it succeeded, confirm the targeted account is not compromised.</li></ul>
+    </div>
+    <div>
+      <h4>Indicators of compromise</h4>
+      <div class="iocs"><div class="ioc-row"><span class="ioc-k">ips</span><div><code class="ioc">10.0.0.66</code></div></div><div class="ioc-row"><span class="ioc-k">users</span><div><code class="ioc">Administrator</code></div></div><div class="ioc-row"><span class="ioc-k">hosts</span><div><code class="ioc">DC01</code></div></div></div>
+      <h4>Evidence</h4>
+      <pre class="evidence">{&quot;TimeCreated&quot;: &quot;2026-12-01T22:40:02Z&quot;, &quot;EventID&quot;: 4625, &quot;Computer&quot;: &quot;DC01&quot;, &quot;TargetUserName&quot;: &quot;Administrator&quot;, &quot;IpAddress&quot;: &quot;10.0.0.66&quot;, &quot;LogonType&quot;: 10}
+{&quot;TimeCreated&quot;: &quot;2026-12-01T22:40:04Z&quot;, &quot;EventID&quot;: 4625, &quot;Computer&quot;: &quot;DC01&quot;, &quot;TargetUserName&quot;: &quot;Administrator&quot;, &quot;IpAddress&quot;: &quot;10.0.0.66&quot;, &quot;LogonType&quot;: 10}</pre>
+      <h4>MITRE ATT&amp;CK</h4>
+      <div><span class="chip">T1110.001 Brute Force: Password Guessing</span></div>
+    </div>
+  </div>
+</details>
+<details class="incident medium" data-sev="medium" >
+  <summary>
+    <div class="score" style="--p:7"><span>3</span></div>
+    <div class="inc-head">
+      <div class="inc-title"><span class="mono dim">INC-007</span> <span class="entity mono">host:web01</span>
+        <span class="badge medium">medium</span></div>
+      <div class="chain"><span class="chip tactic-chip">Privilege Escalation</span></div>
+    </div>
+    <div class="inc-meta mono dim">15:12 → 15:12<br>1 alert</div>
+  </summary>
+  <div class="inc-body">
+    <div>
+      <h4>Attack timeline</h4>
+      <ol class="timeline"><li class="medium"><span class="t mono">15:12:00</span><div><div class="tl-title">Sudo access denied <span class="badge medium">medium</span></div><div class="dim small"><span class="mono">LS-004</span> · 1 event <span class="mono dim">T1548.003</span></div></div></li></ol>
+      <h4>Recommended response</h4>
+      <ul class="resp"><li><span class="mono dim">LS-004</span> Confirm with the user whether the attempt was expected; repeated attempts may indicate a compromised account.</li></ul>
+    </div>
+    <div>
+      <h4>Indicators of compromise</h4>
+      <div class="iocs"><div class="ioc-row"><span class="ioc-k">users</span><div><code class="ioc">bob</code></div></div><div class="ioc-row"><span class="ioc-k">hosts</span><div><code class="ioc">web01</code></div></div></div>
+      <h4>Evidence</h4>
+      <pre class="evidence">Dec  1 15:12:00 web01 sudo:    bob : user NOT in sudoers ; TTY=pts/2 ; PWD=/home/bob ; USER=root ; COMMAND=/bin/cat /etc/shadow</pre>
+      <h4>MITRE ATT&amp;CK</h4>
+      <div><span class="chip">T1548.003 Abuse Elevation Control Mechanism: Sudo</span></div>
+    </div>
+  </div>
+</details></div>
+
+<h2>Data sources</h2>
+<div class="card"><table><thead><tr><th>File</th><th>Parser</th><th class="num">Events</th><th class="num">Lines ignored</th></tr></thead><tbody><tr><td class="mono">auth.log</td><td>auth</td><td class="mono num">314</td><td class="mono num dim">140</td></tr><tr><td class="mono">eve.json</td><td>suricata</td><td class="mono num">2</td><td class="mono num dim">0</td></tr><tr><td class="mono">web01_access.log</td><td>web</td><td class="mono num">2,587</td><td class="mono num dim">0</td></tr><tr><td class="mono">windows_security.jsonl</td><td>windows</td><td class="mono num">187</td><td class="mono num dim">0</td></tr></tbody></table></div>
+
+<footer>LogSentinel · rule based detection · MITRE ATT&amp;CK mapped · all data processed locally</footer>
+</div>
+<script>
+document.querySelectorAll('.f').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.f').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const f = b.dataset.f;
+  document.querySelectorAll('.incident').forEach(c => c.style.display = (f === 'all' || c.dataset.sev === f) ? '' : 'none');
+}));
+</script>
+</body></html>
